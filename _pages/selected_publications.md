@@ -83,6 +83,7 @@ nav: false
       const researchProjectLinks = {
         {% assign public_projects = site.data.research_projects | where: "published", true %}
         {% for project in public_projects %}
+          {% if project.link_to_source %}{% continue %}{% endif %}
           {% assign project_path = '/research/projects/' | append: project.id | append: '/' %}
           {% for key in project.publication_keys %}
             "{{ key }}": "{{ project_path | relative_url }}",

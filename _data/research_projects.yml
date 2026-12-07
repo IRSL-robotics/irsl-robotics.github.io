@@ -76,8 +76,8 @@
   publication_keys:
     - kim2026spatially
   source_url: https://scdp-project.github.io/
+  link_to_source: true
   code_url: https://github.com/IRSL-robotics/SCDP
-  content_include: research-project-content/scdp.liquid
   publications:
     - key: kim2026spatially
       title: "Spatially Conditioned Diffusion Policy: Learning Precise and Robust Manipulation with a Single RGB Camera"
@@ -115,8 +115,13 @@
     - value: 93.7%
       label: Grasp success rate
       comparison: vs. 82.0% with DexGraspNet 2.0
-  published: false
-  publication_sort: 0
+  published: true
+  publication_sort: 20270000
+  publication_label: T-RO · 2027 · Accepted
+  sort_source: "Year only: T-RO 2027 acceptance as listed on the original project site"
+  source_url: https://scdm-project.github.io/
+  link_to_source: true
+  preview_image: /assets/img/projects/spatio-temporal/scdm.png
 - id: tire-stacking
   title: Tire Stacking
   subtitle: Contact-Aware RL for Stacking Mixed-Type Tires

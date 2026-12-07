@@ -63,24 +63,34 @@
 
     <div class="research-projects__grid">
       {% for project in research_projects %}
-        {% assign project_url = '/research/projects/' | append: project.id | append: '/' %}
+        {% if project.link_to_source %}
+          {% assign project_url = project.source_url %}
+        {% else %}
+          {% assign project_url = '/research/projects/' | append: project.id | append: '/' | relative_url %}
+        {% endif %}
         {% assign media_path = '/assets/video/research/' | append: project.id %}
         <article class="research-project-card" id="{{ project.id }}" aria-labelledby="{{ project.id }}-title">
-          <a class="research-project-card__link" href="{{ project_url | relative_url }}" aria-labelledby="{{ project.id }}-title">
-            <div class="research-project-card__media" data-research-preview>
-              <video
-                width="960"
-                height="540"
-                poster="{{ media_path | append: '.jpg' | relative_url }}"
-                preload="none"
-                muted
-                loop
-                playsinline
-                aria-label="{{ project.title | escape }} demonstration: {{ project.subtitle | escape }}"
-              >
-                <source src="{{ media_path | append: '.mp4' | relative_url }}" type="video/mp4">
-              </video>
-            </div>
+          <a class="research-project-card__link" href="{{ project_url | escape }}" aria-labelledby="{{ project.id }}-title">
+            {% if project.preview_image %}
+              <div class="research-project-card__media">
+                <img class="research-project-card__image" src="{{ project.preview_image | relative_url }}" alt="" loading="lazy" decoding="async">
+              </div>
+            {% else %}
+              <div class="research-project-card__media" data-research-preview>
+                <video
+                  width="960"
+                  height="540"
+                  poster="{{ media_path | append: '.jpg' | relative_url }}"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                  aria-label="{{ project.title | escape }} demonstration: {{ project.subtitle | escape }}"
+                >
+                  <source src="{{ media_path | append: '.mp4' | relative_url }}" type="video/mp4">
+                </video>
+              </div>
+            {% endif %}
             <div class="research-project-card__body">
               <p class="research-project-card__publication">{{ project.publication_label | default: 'Ongoing project' | escape }}</p>
               <h3 id="{{ project.id }}-title">{{ project.title | escape }}</h3>

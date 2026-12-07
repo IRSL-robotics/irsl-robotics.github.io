@@ -1,0 +1,20 @@
+---
+permalink: /research/projects/scdp/
+nav: false
+sitemap: false
+project_id: scdp
+---
+
+{% assign project = site.data.research_projects | where: 'id', page.project_id | first %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ project.title | escape }}</title>
+    <link rel="canonical" href="{{ project.source_url | escape }}" />
+    <meta http-equiv="refresh" content="0; url={{ project.source_url | escape }}" />
+  </head>
+  <body>
+    <a href="{{ project.source_url | escape }}">Open the {{ project.title | escape }} project page</a>
+  </body>
+</html>
