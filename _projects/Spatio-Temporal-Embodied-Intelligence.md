@@ -144,12 +144,16 @@ Such world models can allow embodied agents to understand dynamic 3D environment
 
 ## Representative Publications
 
-1. **Spatially Conditioned Diffusion Policy: Learning Precise and Robust Manipulation with a Single RGB Camera**<br>
+1. **Spatially-Conditioned Diffusion Models: Scene-Level Multi-Fingered Grasp Generation for Diversity and Inference-Time Selectivity**<br>
+   *K. Kim, A. Köpken, X. Wu, P. Schmaus, J. Lee, and M. J. Kim*<br>
+   *IEEE T-RO 2027, accepted*
+
+2. **Spatially Conditioned Diffusion Policy: Learning Precise and Robust Manipulation with a Single RGB Camera**<br>
    *Seoyoon Kim<sup>\*</sup>, Kanghyun Kim<sup>\*</sup>, Dongwoo Ko, Yeong Jin Heo, Min Jun Kim*<br>
    *CoRL 2026, accepted*<br>
    <small><sup>\*</sup> Co-first authors</small>
 
-2. **SPLIT: SE(3)-diffusion via Local Geometry-based Score Prediction for 3D Scene-to-Pose-Set Matching Problems**<br>
+3. **SPLIT: SE(3)-diffusion via Local Geometry-based Score Prediction for 3D Scene-to-Pose-Set Matching Problems**<br>
    *Kanghyun Kim, Min Jun Kim*<br>
    *arXiv preprint, 2024*
 

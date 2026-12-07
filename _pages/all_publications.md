@@ -30,6 +30,9 @@ nav: False
 
 <h2 id="international-publications" class="all-publications__section"><span>01</span> International Publications</h2>
 
+#### 2027
+- K. Kim, A. Köpken, X. Wu, P. Schmaus, J. Lee, and M. J. Kim, “Spatially-Conditioned Diffusion Models: Scene-Level Multi-Fingered Grasp Generation for Diversity and Inference-Time Selectivity,” <em>IEEE T-RO, 2027, Accepted</em>
+
 #### 2026
 - J. Jeong, and M. J. Kim, "Direction-Preserving 6D Impedance Control Using Observer-Based Extended Unit Quaternion", <em>IEEE RA-L, 2026, Accepted</em>
 - J. W. Han, and M. J. Kim, "Contact-responsive high-gain robot motion controllers using a constrained disturbance observer", <em>Intelligent Service Robotics</em>

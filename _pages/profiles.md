@@ -242,6 +242,9 @@ nav_order: 1
     <a class="member-button" href="{{ '/assets/pdf/cv/CV_Kanghyun_Kim.pdf' | relative_url }}" target="_blank">
       CV
     </a>
+    <a class="member-button" href="https://kh11kim.github.io/" target="_blank" rel="noopener noreferrer">
+      Page
+    </a>
   </div>
   <!-- <div class="member-section">
     <div class="member-section-title">Research Interests</div>
@@ -251,6 +254,7 @@ nav_order: 1
     <div class="member-section-title">Publications (International)</div>
 
     <ul class="pub-list">
+      <li><strong>K. Kim</strong>, A. Köpken, X. Wu, P. Schmaus, J. Lee, and M. J. Kim, “Spatially-Conditioned Diffusion Models: Scene-Level Multi-Fingered Grasp Generation for Diversity and Inference-Time Selectivity,” <em>IEEE Transactions on Robotics (T-RO), 2027, accepted</em></li>
       <li>S. Kim<sup>*</sup>, <strong>K. Kim</strong><sup>*</sup>, D. Ko, Y. J. Heo, and M. J. Kim, "Spatially Conditioned Diffusion Policy: Learning Precise and Robust Manipulation with a Single RGB Camera", <em>CoRL 2026, accepted</em> (<sup>*</sup> Co-first authors)</li>
       <li><strong>K. Kim</strong>, J. Lee, and M. J. Kim, "Augmented SE(3)-diffusion models for Fingered Grasp Generation from Raw 3D Scenes with a Single Tabletop Object", <em>IEEE SII 2025</em></li>
       <li><strong>K. Kim</strong>, D. Park, and M. J. Kim, “A Reachability Tree-Based Algorithm for Robot Task and Motion Planning”, <em>IEEE ICRA 2023</em></li>
@@ -292,7 +296,7 @@ nav_order: 1
     <div class="member-section-title">Publications (International)</div>
 
     <ul class="pub-list">
-      <li><strong>J. Jeong</strong>, and M. J. Kim, "Direction-Preserving 6D Impedance Control Using Observer-Based Extended Unit Quaternion", <em>IEEE RA-L, 2026, Accepted</em> · <a href="https://doi.org/10.1109/LRA.2026.3746072">Paper</a> · <a href="{{ '/research/projects/memory-based-so3/' | relative_url }}">Project</a></li>
+      <li><strong>J. Jeong</strong>, and M. J. Kim, "Direction-Preserving 6D Impedance Control Using Observer-Based Extended Unit Quaternion", <em>IEEE RA-L, 2026, Accepted</em> · <a href="https://doi.org/10.1109/LRA.2026.3746072">Paper</a></li>
       <li><strong>J. Jeong</strong>, S. Park, S. Lee, D. Youn, and M. J. Kim, "Designing an End-to-End UAV System for Insulator Inspection under Transmission Tower Environments", <em>IEEE ICEIC 2024</em></li>
       <li><strong>J. Jeong</strong>, and M. J. Kim, “Passivity-based Decentralized Control for Collaborative Grasping of Under-Actuated Aerial Manipulators”, <em>IEEE ICRA 2023</em></li>
       <li><strong>J. Jeong</strong>, H. Mishra, C.Ott, and M. J. Kim, "A Memory-based SO(3) Parameterization: Theory and Application to 6D Impedance Control with Radially Unbounded Potential Function", <em>IEEE ICRA 2022</em></li>
@@ -383,12 +387,12 @@ nav_order: 1
 
     <ul class="pub-list">
       <li>S. Lee<sup>*</sup>, S. M. Kim<sup>*</sup>, J. Kim<sup>*</sup>, <strong>S. W. Han</strong>, and M. J. Kim, "A Unified Framework for Collision-Free Path Planning and Contact-Compliant Safety Control in Surgical Assistant Robots", <em>ICCAS 2026, Accepted</em> (<sup>*</sup> Co-first authors)</li>
-      <li><strong>S. W. Han</strong>, and M. J. Kim, “Mixture of Flow Matching and Particle Filter for Proprioception-Based Online Contact Estimation,” <em>IEEE Transactions on Robotics (T-RO), 2026</em> · <a href="https://ieeexplore.ieee.org/abstract/document/11655857">Paper</a> · <a href="https://seowookhan.github.io/SeoWookHan/projects/1_contact_flow_filter/">Project</a></li>
+      <li><strong>S. W. Han</strong>, and M. J. Kim, “Mixture of Flow Matching and Particle Filter for Proprioception-Based Online Contact Estimation,” <em>IEEE Transactions on Robotics (T-RO), 2026</em> · <a href="https://ieeexplore.ieee.org/abstract/document/11655857">Paper</a></li>
       <li><strong>S. W. Han</strong>, and M. J. Kim, “Learning Multi-Contact Localization via Diffusion Models with Proprioceptive Sensing,” <em>2025 RSS Workshop on Navigating Contact Dynamics in Robotics</em></li>
-      <li><strong>S. W. Han</strong>, and M. J. Kim, “CDM: Contact Diffusion Model for Multi-Contact Point Localization”, <em>IEEE ICRA 2025</em> · <a href="https://seowookhan.github.io/SeoWookHan/projects/2_contact_diffusion_model/">Project</a></li>
+      <li><strong>S. W. Han</strong>, and M. J. Kim, “CDM: Contact Diffusion Model for Multi-Contact Point Localization”, <em>IEEE ICRA 2025</em></li>
       <li><strong>S. W. Han</strong>, and M. J. Kim, “Contact Estimation Diffusion Model for Collaborative Robots” <em>(poster presentation), IEEE ICCAS 2024</em></li>
-      <li><strong>S. W. Han</strong>, M. Iskandar, J. Lee and M. J. Kim, “Online Multi-Contact Feedback Model Predictive Control for Interactive Robotic Tasks", <em>IEEE ICRA 2024</em> · <a href="https://seowookhan.github.io/SeoWookHan/projects/3_multi_contact_mpc/">Project</a></li>
-      <li><strong>S. W. Han</strong>, and M. J. Kim, “Proprioceptive Sensor-Based Simultaneous Multi-Contact Point Localization and Force Identification for Robotic Arms”, <em>IEEE ICRA 2023</em> · <a href="https://seowookhan.github.io/SeoWookHan/projects/4_mcpep/">Project</a></li>
+      <li><strong>S. W. Han</strong>, M. Iskandar, J. Lee and M. J. Kim, “Online Multi-Contact Feedback Model Predictive Control for Interactive Robotic Tasks", <em>IEEE ICRA 2024</em></li>
+      <li><strong>S. W. Han</strong>, and M. J. Kim, “Proprioceptive Sensor-Based Simultaneous Multi-Contact Point Localization and Force Identification for Robotic Arms”, <em>IEEE ICRA 2023</em></li>
     </ul>
   </div>
   <div class="member-section">
@@ -709,8 +713,11 @@ nav_order: 1
     <strong>Email:</strong> student.email (at) kaist.ac.kr
   </div> -->
   <div class="member-links">
-    <a class="member-button" href="https://seoyoonkims.github.io" target="_blank">
+    <a class="member-button" href="{{ '/assets/pdf/cv/CV_Seoyoon_Kim.pdf' | relative_url }}" target="_blank">
       CV
+    </a>
+    <a class="member-button" href="https://seoyoonkims.github.io/" target="_blank" rel="noopener noreferrer">
+      Page
     </a>
   </div>
   <!-- <div class="member-section">
