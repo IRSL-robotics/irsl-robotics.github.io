@@ -404,8 +404,17 @@
   margin: 2rem auto;
 }
 
-.research-content figure.research-figure--wide {
-  max-width: 48rem;
+.research-content figure.research-figure--full {
+  max-width: none;
+}
+
+.research-content figure.research-figure--full > a,
+.research-content figure.research-figure--full img {
+  width: 100%;
+}
+
+.research-content figure.research-figure--full img {
+  max-height: none;
 }
 
 .research-content figure > a {
