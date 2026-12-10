@@ -165,19 +165,21 @@
   publication_sort: 0
 - id: c-nric
   title: C-NRIC
-  subtitle: Precise yet Compliant Control without Torque Sensors
+  subtitle: Accurate High-Gain Control That Still Responds to Contact
   area: robot-control
   slide: 7
   platform: Neuromeka Indy7
   tags:
     - Motion control
-    - Compliant interaction
-  description: Optimization-based motion control combines precise free-space tracking with compliant contact response, using joint
+    - Contact-responsive motion
+  description: Optimization-based motion control combines accurate free-space tracking with contact-responsive motion, using joint
     encoders without torque sensors.
+  content_include: research-project-content/c-nric.liquid
+  publication_links: true
   highlights:
     - Matches high-gain baseline accuracy during free-space motion.
-    - Yields on contact while the high-gain baseline stops.
-    - Demonstrates compliant interaction that keeps an egg intact.
+    - Responds to contact while the high-gain baseline stops.
+    - Demonstrates contact-responsive motion that keeps an egg intact.
   metrics:
     - value: 4 kHz
       label: Optimization-based control loop

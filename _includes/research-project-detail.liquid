@@ -43,6 +43,19 @@
                 <span class="research-project-hero__status">{{ publication.status | escape }}</span>
               {% endif %}
             </p>
+            {% if project.publication_links %}
+              <div class="research-project-hero__links">
+                {% if publication.paper_url %}
+                  <a class="research-project-hero__link" href="{{ publication.paper_url }}" target="_blank" rel="noopener noreferrer">Paper</a>
+                {% endif %}
+                {% if publication.bibtex %}
+                  <a class="research-project-hero__link" href="#bibtex-{{ publication.key }}">Bib</a>
+                {% endif %}
+                {% if publication.youtube_url %}
+                  <a class="research-project-hero__link" href="{{ publication.youtube_url }}" target="_blank" rel="noopener noreferrer">Youtube</a>
+                {% endif %}
+              </div>
+            {% endif %}
           </div>
         {% endfor %}
       </div>
@@ -61,6 +74,21 @@
   {% if project.content_include %}
     <div class="{% if page.original_project_content %}research-original-content{% else %}research-content{% endif %}">
       {% include {{ project.content_include }} %}
+      {% if project.publication_links and page.original_project_content != true %}
+        <section id="bibtex" class="research-project-bibtex">
+          <h2>BibTeX</h2>
+          {% for publication in project.publications %}
+            {% if publication.bibtex %}
+              <div class="research-project-bibtex__entry" id="bibtex-{{ publication.key }}">
+                {% if publication_count > 1 and publication.version %}
+                  <h3>{{ publication.version | escape }}</h3>
+                {% endif %}
+                <pre><code>{{ publication.bibtex | escape }}</code></pre>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </section>
+      {% endif %}
     </div>
   {% endif %}
 
