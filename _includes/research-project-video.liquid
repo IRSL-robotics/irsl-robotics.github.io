@@ -1,5 +1,11 @@
 {% assign clip_path = '/assets/video/research/' | append: include.path %}
-<figure>
+{% assign clip_width = include.width | default: 960 %}
+{% assign clip_height = include.height | default: 540 %}
+<figure
+  {% if include.class %}
+    class="{{ include.class }}"
+  {% endif %}
+>
   <video
     controls
     autoplay
@@ -7,8 +13,11 @@
     loop
     playsinline
     preload="metadata"
-    width="960"
-    height="540"
+    width="{{ clip_width }}"
+    height="{{ clip_height }}"
+    {% if include.width and include.height %}
+      style="aspect-ratio: {{ clip_width }} / {{ clip_height }};"
+    {% endif %}
     poster="{{ clip_path | append: '.jpg' | relative_url }}"
     aria-label="{{ include.caption | escape }}"
   >

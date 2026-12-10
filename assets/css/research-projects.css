@@ -378,6 +378,43 @@
   text-decoration: none;
 }
 
+/* Optional Paper / Bib / Youtube buttons (project data: publication_links: true). */
+.research-project-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.research-project-hero--versions .research-project-hero__links {
+  justify-content: flex-start;
+}
+
+.research-project-hero__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--research-border);
+  border-radius: 999px;
+  background: var(--global-bg-color, #fff);
+  color: var(--global-text-color, #111827);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.research-project-hero__link:hover,
+.research-project-hero__link:focus-visible {
+  border-color: var(--research-accent);
+  color: var(--research-accent);
+  text-decoration: none;
+}
+
 .research-project-detail__footer {
   display: inline-block;
   padding: 1rem 0;
@@ -433,6 +470,11 @@
 
 .research-content figure.research-figure--compact {
   max-width: 30rem;
+}
+
+/* Cropped wide-aspect videos: 1.25x the default media width. */
+.research-content figure.research-figure--large {
+  max-width: 50rem;
 }
 
 .research-content figure.research-figure--full {
@@ -563,6 +605,22 @@
   color: var(--research-muted);
   font-size: 0.8rem;
   line-height: 1.7;
+}
+
+.research-project-bibtex__entry + .research-project-bibtex__entry {
+  margin-top: 1.5rem;
+}
+
+.research-project-bibtex pre {
+  margin: 0.6rem 0 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  border: 1px solid var(--research-border);
+  border-radius: 8px;
+  background: var(--research-tint);
+  color: var(--global-text-color, #111827);
+  font-size: 0.8rem;
+  line-height: 1.6;
 }
 
 @media (max-width: 1024px) {

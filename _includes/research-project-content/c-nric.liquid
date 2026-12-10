@@ -1,0 +1,227 @@
+{% comment %}
+  C-NRIC project content, based on the ICRA 2024 paper and the Intelligent Service Robotics 2026 journal version.
+  Media blocks render only after their files are uploaded:
+    images -> assets/img/research/c-nric/<name>.png
+    videos -> assets/video/research/c-nric/<name>.mp4 (+ optional <name>.jpg poster)
+{% endcomment %}
+
+{% capture fig1_structure %}{% file_exists assets/img/research/c-nric/fig1_cnric_structure.png %}{% endcapture %}
+{% capture vid1_rigid_bar %}{% file_exists assets/video/research/c-nric/exp1_rigid_bar.mp4 %}{% endcapture %}
+{% capture vid2_egg %}{% file_exists assets/video/research/c-nric/exp2_egg.mp4 %}{% endcapture %}
+{% capture vid3_foam_board %}{% file_exists assets/video/research/c-nric/exp3_torque_velocity_limiting.mp4 %}{% endcapture %}
+{% capture vid4_position %}{% file_exists assets/video/research/c-nric/exp4_position_constraint.mp4 %}{% endcapture %}
+{% capture vid_intro %}{% file_exists assets/video/research/c-nric/intro.mp4 %}{% endcapture %}
+{% capture vid_tradeoff %}{% file_exists assets/video/research/c-nric/motivation_tradeoff.mp4 %}{% endcapture %}
+{% capture vid_goals %}{% file_exists assets/video/research/c-nric/motivation_goals.mp4 %}{% endcapture %}
+
+<section>
+  <h2>Accurate High-Gain Control That Still Responds to Contact</h2>
+  {% if vid_intro == 'true' %}
+    {% include research-project-video.liquid path="c-nric/intro" class="research-figure--wide" caption="Same accuracy in free space; the proposed controller (right) responds to contact." %}
+  {% endif %}
+
+  <h3>① Main Problem: Accuracy–Responsiveness Trade-off</h3>
+  <ul>
+    <li><strong>High-gain motion control:</strong> accurate, but also counteracts contact forces (poor contact responsiveness).</li>
+    <li>
+      <strong>Compliance control:</strong> without joint torque sensors, external forces cannot be distinguished from other disturbances, so
+      compliance relies on low gains, which cannot track accurately against disturbances such as gear friction.
+    </li>
+    <li><strong>Goal:</strong> good motion control accuracy and good contact responsiveness at the same time.</li>
+  </ul>
+  {% if vid_tradeoff == 'true' %}
+    {% include research-project-video.liquid path="c-nric/motivation_tradeoff" class="research-figure--large" width="960" height="412" caption="High-gain motion control (left) and compliance control (right). The shaded robot indicates the target configuration." %}
+  {% endif %}
+
+  <h3>② Additional Problems Caused by Contact-Responsive Motion</h3>
+  <ul>
+    <li>
+      <strong>Beyond the trade-off:</strong> resolving the trade-off (left) is not enough, since contact-responsive motion causes new problems.
+      <ul>
+        <li><strong>Ex1.</strong> Moving target → torque keeps growing → keep it bounded.</li>
+        <li><strong>Ex2.</strong> Yielding or release → excessive velocity → suppress it.</li>
+      </ul>
+    </li>
+    <li><strong>Need:</strong> a framework that resolves the trade-off and handles these problems at once.</li>
+  </ul>
+  {% if vid_goals == 'true' %}
+    {% include research-project-video.liquid path="c-nric/motivation_goals" class="research-figure--full" width="960" height="218" caption="Left: the trade-off resolved by the proposed controller. Middle and right: Ex1 with a fragile egg and Ex2 with a foam board." %}
+  {% endif %}
+</section>
+
+<section>
+  <h2>C-NRIC: Combining a Disturbance Observer with Optimization</h2>
+  <ul>
+    <li>
+      <strong>NRIC:</strong> a disturbance observer (DOB)-based framework; a nominal robot is simulated in the control computer, and a high-gain inner
+      loop makes the real robot follow it.
+    </li>
+    <li><strong>C-NRIC:</strong> a quadratic program (QP) embedded into NRIC, imposing constraints directly on the nominal motion.</li>
+    <li>
+      <strong>Key idea:</strong> apply optimization-based control to the DOB; a QP decides how the nominal robot moves, and the high-gain DOB loop
+      makes the real robot follow it.
+    </li>
+  </ul>
+  {% if fig1_structure == 'true' %}
+    <figure class="research-figure--full">
+      <a href="{{ '/assets/img/research/c-nric/fig1_cnric_structure.png' | relative_url }}">
+        <img
+          src="{{ '/assets/img/research/c-nric/fig1_cnric_structure.png' | relative_url }}"
+          alt="Block diagram of the C-NRIC framework with the controller, real robot, nominal robot, PD-type inner loop, and QP"
+          loading="lazy"
+        >
+      </a>
+      <figcaption>Structure of the proposed C-NRIC framework.</figcaption>
+    </figure>
+  {% endif %}
+  <div class="research-content__table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Condition</th>
+          <th scope="col">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">No constraint violated (e.g., free motion)</th>
+          <td>Identical to the original NRIC, preserving its accurate tracking</td>
+        </tr>
+        <tr>
+          <th scope="row">Constraint violated (e.g., unknown contact)</th>
+          <td>The Lagrange multiplier term acts as a generalized force on the nominal robot that enforces the constraint</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            Stated assumptions hold, including strictly feasible constraints, a bounded disturbance, and a sufficiently high inner-loop gain
+          </th>
+          <td>Both the nominal and real robot states remain bounded</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Contact-Responsive Motion Designs</h2>
+  <p>Each problem is handled by a constraint in the optimization.</p>
+  <div class="research-content__table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Problem</th>
+          <th scope="col">Constraint</th>
+          <th scope="col">Effect</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Accuracy–responsiveness trade-off</th>
+          <td>Difference between the nominal and real robots</td>
+          <td>Disturbances within the bound are compensated; beyond it, the robot responds to the contact</td>
+        </tr>
+        <tr>
+          <th scope="row">Ex1. Torque keeps growing (moving target)</th>
+          <td>Feedback term of the controller (torque limiting)</td>
+          <td>Torque kept bounded, avoiding excessive contact force</td>
+        </tr>
+        <tr>
+          <th scope="row">Ex2. Excessive velocity (yielding or release)</th>
+          <td>Joint velocity</td>
+          <td>Velocity suppressed, avoiding a rapid return and impact upon recontact</td>
+        </tr>
+        <tr>
+          <th scope="row">Self-collision (task requirement)</th>
+          <td>End-effector position</td>
+          <td>The robot stays out of prohibited regions</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>
+      <strong>Feasibility:</strong> slack and auxiliary decision variables keep the combined constraints feasible, so torque limiting and contact
+      responsiveness hold simultaneously.
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2>Experimental Evaluation</h2>
+  <ul>
+    <li><strong>Platform:</strong> Neuromeka Indy7, a 6-DoF collaborative robot without joint torque sensors.</li>
+    <li><strong>Sensing:</strong> joint encoders only.</li>
+    <li>
+      <strong>Computation:</strong> 4 kHz control loop; each QP solved in less than 120 μs with the qpSWIFT solver<sup
+        ><a href="#cnric-ref-qpswift">[1]</a></sup
+      >.
+    </li>
+  </ul>
+
+  <h3>Handling Collisions with Unknown Objects</h3>
+  <ul>
+    <li><strong>Scenario:</strong> an unknown rigid bar obstructs the desired trajectory.</li>
+    <li><strong>Standard high-gain controller:</strong> emergency stop upon contact due to the torque limit.</li>
+    <li><strong>C-NRIC with the simple constraint:</strong> responds to the obstacle while accurately tracking the trajectory in free motion.</li>
+  </ul>
+  {% if vid1_rigid_bar == 'true' %}
+    {% include research-project-video.liquid path="c-nric/exp1_rigid_bar" caption="The high-gain NRIC (top right) triggers an emergency stop at its torque limit, whereas the proposed method (bottom right) responds to the rigid bar with contact-responsive motion. Bottom left: reference trajectory." %}
+  {% endif %}
+
+  <h3>Interaction with a Fragile Object</h3>
+  <ul>
+    <li><strong>Scenario:</strong> two robots, identical upward and downward motions.</li>
+    <li><strong>Left robot:</strong> ordinary high-gain controller, which can apply excessive force upon contact.</li>
+    <li><strong>Right robot:</strong> proposed controller with torque limiting, which responds gently to a fragile raw egg.</li>
+    <li><strong>Free motion:</strong> the same control accuracy for both robots.</li>
+  </ul>
+  {% if vid2_egg == 'true' %}
+    {% include research-project-video.liquid path="c-nric/exp2_egg" caption="Ordinary high-gain controller (left) and the proposed controller with torque limiting (right)." %}
+  {% endif %}
+
+  <h3>Torque and Velocity Limiting</h3>
+  <ul>
+    <li><strong>Scenario:</strong> a foam board that breaks easily is added to the rigid bar scenario.</li>
+    <li>
+      <strong>Torque limiting only:</strong> quick return after contact with the rigid bar ends (peak joint velocity about 1.1 rad/s); the impact
+      breaks the foam board.
+    </li>
+    <li>
+      <strong>Torque and velocity limiting:</strong> peak joint velocity limited to 0.2 rad/s and a small contact force; the foam board does not
+      break.
+    </li>
+  </ul>
+  {% if vid3_foam_board == 'true' %}
+    {% include research-project-video.liquid path="c-nric/exp3_torque_velocity_limiting" class="research-figure--large" width="960" height="322" caption="Rigid bar and foam board: torque limiting only (left) and torque and velocity limiting (right)." %}
+  {% endif %}
+
+  <h3>Self-Collision Avoidance with Position Constraints</h3>
+  <ul>
+    <li><strong>Constraint:</strong> x-axis position of the nominal end-effector restricted to at most −0.3 m.</li>
+    <li><strong>Inside the allowed region:</strong> the robot responds to unknown interactions.</li>
+    <li><strong>Near the restricted zone:</strong> the position constraint prevents entry.</li>
+  </ul>
+  {% if vid4_position == 'true' %}
+    {% include research-project-video.liquid path="c-nric/exp4_position_constraint" caption="Contact-responsive motion with end-effector position constraints." %}
+  {% endif %}
+</section>
+
+<section>
+  <h2>Conclusion</h2>
+  <ul>
+    <li><strong>DOB + optimization:</strong> contact-responsive high-gain motion control without joint torque sensors.</li>
+    <li>
+      <strong>One framework, both problems:</strong> resolves the trade-off and handles what contact-responsive motion causes (growing torque,
+      excessive velocity) through constraints.
+    </li>
+    <li>
+      <strong>Guarantees and flexibility:</strong> bounded states under the stated assumptions; additional constraints (e.g., position, velocity, and
+      control input) can be added while keeping the optimization feasible.
+    </li>
+  </ul>
+</section>
+
+<p class="research-content__source" id="cnric-ref-qpswift">
+  [1] A. G. Pandala, Y. Ding, and H.-W. Park, “qpSWIFT: A real-time sparse quadratic program solver for robotic applications,”
+  <em>IEEE Robotics and Automation Letters</em>, vol. 4, no. 4, pp. 3355–3362, 2019.
+</p>
