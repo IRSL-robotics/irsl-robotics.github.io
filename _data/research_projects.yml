@@ -298,10 +298,13 @@
   sort_source: "DOI registration: 2026-04-21; Crossref specifies publication year only"
   publication_keys:
     - lee2026extreme
+  content_include: research-project-content/l1afo.liquid
+  publication_links: true
   publications:
     - key: lee2026extreme
       title: Extreme High-Gain Friction Observer of Flexible Joint Robots With L1 Adaptive Framework
-      authors: Young Bin Lee, Tae Ho Yun, and Min Jun Kim
+      authors: Young Bin Lee*, Tae Ho Yun*, and Min Jun Kim
+      author_note: "* Co-first authors"
       venue: IEEE Transactions on Robotics (T-RO)
       year: 2026
       status: Accepted

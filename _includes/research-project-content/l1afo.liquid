@@ -1,0 +1,334 @@
+{% comment %}
+  L1AFO project content, based on the IEEE T-RO 2026 paper and the authors' presentation materials.
+  Media: assets/img/research/l1afo/*.webp and assets/video/research/l1afo/<name>.mp4 (+ <name>.jpg poster).
+{% endcomment %}
+
+<section>
+  <h2>Accurate Friction Compensation with Natural Contact</h2>
+  {% include research-project-video.liquid path="l1afo/intro" class="research-figure--large" width="960" height="250" caption="Drawing a rectangle with a pencil: the conventional observer (PDFO, left) loses contact repeatedly, whereas the proposed L1AFO (right) draws a continuous line." %}
+
+  <h3>Why Motor-Side Friction Observation?</h3>
+  <ul>
+    <li>
+      <strong>Flexible joint robot (FJR):</strong> each joint is a motor and a link coupled by joint elasticity, with a joint torque sensor (JTS)
+      after the gearbox.
+    </li>
+    <li><strong>Friction:</strong> concentrated on the motor side; degrades tracking accuracy and backdrivability.</li>
+    <li><strong>Interaction:</strong> external torques act on the link side, not the motor side.</li>
+    <li>
+      <strong>Friction observer:</strong> closing the loop around the motor with the measured joint torque compensates motor-side friction without a
+      friction model, while keeping link-side interaction.
+    </li>
+  </ul>
+  <figure class="research-figure--compact">
+    <a href="{{ '/assets/img/research/l1afo/fjr_friction.webp' | relative_url }}">
+      <img
+        src="{{ '/assets/img/research/l1afo/fjr_friction.webp' | relative_url }}"
+        alt="Flexible joint robot interacting with a human, with a friction observer closing the loop around the motor and interaction acting on the link"
+        loading="lazy"
+      >
+    </a>
+    <figcaption>
+      Friction acts on the motor side, and interaction torques act on the link side; the friction observer does not compensate for interaction
+      torques.
+    </figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Problem: Compensation–Interaction Trade-off</h2>
+  <ul>
+    <li>
+      <strong>PD-type friction observer (PDFO)<sup><a href="#l1afo-ref-pdfo">[1]</a></sup>:</strong> the state-of-the-art model-free observer; the
+      friction estimate follows a second-order low-pass response tuned by two gains, L and L<sub>p</sub>.
+    </li>
+    <li>
+      <strong>Higher gains:</strong> larger bandwidth → better compensation, but larger peak → the estimate overshoots the actual friction (peaking).
+    </li>
+    <li><strong>Consequence:</strong> unnatural contact, such as repeated impacts against a stiff environment.</li>
+    <li><strong>Limitation:</strong> a structural trade-off that careful gain tuning cannot remove.</li>
+  </ul>
+  <figure>
+    <a href="{{ '/assets/img/research/l1afo/pdfo_peak.webp' | relative_url }}">
+      <img
+        src="{{ '/assets/img/research/l1afo/pdfo_peak.webp' | relative_url }}"
+        alt="Frequency response of the PDFO friction estimate for increasing gain Lp, showing an increasing peak above 0 dB"
+        loading="lazy"
+      >
+    </a>
+    <figcaption>
+      Frequency response of the PDFO estimate: increasing L<sub>p</sub> raises both the cutoff frequency and the peak amplitude.
+    </figcaption>
+  </figure>
+  {% include research-project-video.liquid path="l1afo/motivation_repeated_impacts" width="830" height="516" caption="High-gain PDFO on the single-joint testbed: repeated impacts against a rigid stop." %}
+
+  <h3>Simulation: No Gain Set Achieves Both</h3>
+  <p>A single-joint FJR with LuGre friction tracks a trajectory beyond a stiff stopper; both PDFO gain sets share the same cutoff frequency.</p>
+  <div class="research-content__table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Observer</th>
+          <th scope="col">Free-motion friction error (IAE)</th>
+          <th scope="col">Contact with the stopper</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">PDFO, Set 1 (L = 80, L<sub>p</sub> = 40)</th>
+          <td>0.1098 Nm</td>
+          <td>Excessive rebound caused by peaking</td>
+        </tr>
+        <tr>
+          <th scope="row">PDFO, Set 2 (L = 120, L<sub>p</sub> = 1)</th>
+          <td>0.1740 Nm</td>
+          <td>Natural, but with degraded tracking</td>
+        </tr>
+        <tr>
+          <th scope="row">L1AFO (proposed)</th>
+          <td><strong>0.0746 Nm</strong></td>
+          <td>Natural</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>L1AFO: L1 Adaptive Friction Observer</h2>
+  <ul>
+    <li><strong>State predictor:</strong> a nominal motor model driven by the motor command and the measured joint torque.</li>
+    <li>
+      <strong>PD adaptation law:</strong> extremely high adaptation gains (Γ, Γ<sub>p</sub>) drive the prediction error toward zero; the raw estimate
+      is fed back into the predictor.
+    </li>
+    <li>
+      <strong>First-order low-pass filter (LPF):</strong> only the filtered estimate reaches the motor command, removing high-frequency components and
+      peaking.
+    </li>
+    <li><strong>Key idea:</strong> decouple fast internal estimation from the compensation bandwidth.</li>
+  </ul>
+  <figure class="research-figure--full">
+    <a href="{{ '/assets/img/research/l1afo/l1afo_structure.webp' | relative_url }}">
+      <img
+        src="{{ '/assets/img/research/l1afo/l1afo_structure.webp' | relative_url }}"
+        alt="Block diagram of the L1AFO framework with the controller, motor-side dynamics, state predictor, PD adaptation law, low-pass filter, and link-side dynamics"
+        loading="lazy"
+      >
+    </a>
+    <figcaption>
+      Structure of the L1AFO-based control framework. The red box contains the motor-side dynamics and the friction observer; the blue box is
+      implemented in discrete time.
+    </figcaption>
+  </figure>
+
+  <h3>High Gains Separate the Two Bandwidths</h3>
+  <ul>
+    <li>
+      <strong>Nonpeaking condition:</strong> satisfied when Γ and Γ<sub>p</sub> are much larger than the LPF cutoff K; the estimate does not overshoot
+      the actual friction.
+    </li>
+    <li><strong>LPF dominance:</strong> the overall response reduces to the first-order LPF, K / (s + K).</li>
+    <li><strong>Single-parameter tuning:</strong> once Γ and Γ<sub>p</sub> are sufficiently high, K alone sets the compensation bandwidth.</li>
+  </ul>
+  <figure class="research-figure--wide">
+    <a href="{{ '/assets/img/research/l1afo/lpf_dominant.webp' | relative_url }}">
+      <img
+        src="{{ '/assets/img/research/l1afo/lpf_dominant.webp' | relative_url }}"
+        alt="Frequency responses of the first-order LPF, the second-order PD adaptation response, and their product, with the first-order LPF dominant and no peak"
+        loading="lazy"
+      >
+    </a>
+    <figcaption>
+      Frequency response with Γ = 5000, Γ<sub>p</sub> = 500, and K = 100: the first-order LPF dominates, and the overall response does not peak.
+    </figcaption>
+  </figure>
+
+  <h3>Stable on a Digital Controller</h3>
+  <ul>
+    <li><strong>Challenge:</strong> extreme gains make the observer dynamics stiff; an explicit Euler update easily becomes numerically unstable.</li>
+    <li>
+      <strong>Implicit Euler-based adaptation law:</strong> the error dynamics remain stable regardless of Γ when Γ<sub>p</sub> &lt; 2/Δt, where Δt is
+      the sampling time.
+    </li>
+  </ul>
+  <figure>
+    <a href="{{ '/assets/img/research/l1afo/implicit_euler.webp' | relative_url }}">
+      <img
+        src="{{ '/assets/img/research/l1afo/implicit_euler.webp' | relative_url }}"
+        alt="Estimation error norm over time under explicit and implicit Euler adaptation laws, with numerical instability for the explicit law at higher gain"
+        loading="lazy"
+      >
+    </a>
+    <figcaption>
+      Estimation error under explicit and implicit Euler updates: the explicit update becomes unstable at Γ = 2,000, whereas the implicit update stays
+      stable up to Γ = 100,000.
+    </figcaption>
+  </figure>
+
+  <h3>Additional Benefits of Extreme High Gains</h3>
+  <div class="research-content__table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Benefit</th>
+          <th scope="col">Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Measured-signal feedback</th>
+          <td>
+            The controller uses measured motor signals instead of simulated nominal signals, simplifying implementation, particularly in task space
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Near-zero steady-state error</th>
+          <td>The uniform error bound decreases as the gains increase, leading to near-zero steady-state error in regulation</td>
+        </tr>
+        <tr>
+          <th scope="row">Simple tuning</th>
+          <td>Performance is adjusted with a single parameter, the LPF cutoff frequency K</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Experimental Evaluation</h2>
+  <ul>
+    <li>
+      <strong>Platforms:</strong> a single-joint FJR testbed with a JTS (121:1 gear reduction and a belt–pulley mechanism) and a seven-joint Kinova
+      Gen3, both controlled at 1 kHz.
+    </li>
+    <li>
+      <strong>Baselines:</strong> PDFO, plus a static friction model (SF), a Coulomb friction observer (CO), and an asymmetric friction model (AF) on
+      the Gen3.
+    </li>
+  </ul>
+
+  <h3>Contact with a Rigid Stop</h3>
+  <ul>
+    <li><strong>Scenario:</strong> a human pushes the regulated link, which then tracks a trajectory that passes beyond a rigid stopper.</li>
+    <li><strong>PDFO:</strong> repeated impacts between the link and the stopper after the collision.</li>
+    <li>
+      <strong>L1AFO (same LPF cutoff):</strong> natural interaction with both the operator and the stopper, with nearly zero steady-state error.
+    </li>
+  </ul>
+  {% include research-project-video.liquid path="l1afo/exp1_rigid_stop" class="research-figure--large" width="960" height="298" caption="Collision with a rigid stop: PDFO (left) bounces, whereas L1AFO (right) settles." %}
+
+  <h3>Task-Space Tracking in Free Space</h3>
+  <ul>
+    <li><strong>Scenario:</strong> the Gen3 end-effector tracks a 20 cm square on the yz-plane for 20 s and then holds its final position.</li>
+    <li><strong>L1AFO:</strong> the lowest tracking error among all methods and nearly zero steady-state error.</li>
+  </ul>
+  {% include research-project-video.liquid path="l1afo/exp2_tracking" class="research-figure--large" width="960" height="330" caption="Square trajectory tracking without friction compensation, with PDFO, and with L1AFO (left to right)." %}
+  <div class="research-content__table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" rowspan="2">Method</th>
+          <th scope="col" colspan="2">RMSE (mm)</th>
+          <th scope="col" colspan="2">Steady-state error (mm)</th>
+        </tr>
+        <tr>
+          <th scope="col">y</th>
+          <th scope="col">z</th>
+          <th scope="col">y</th>
+          <th scope="col">z</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Without compensation</th>
+          <td>12.17</td>
+          <td>10.95</td>
+          <td>13.14</td>
+          <td>−15.12</td>
+        </tr>
+        <tr>
+          <th scope="row">SF</th>
+          <td>6.20</td>
+          <td>10.40</td>
+          <td>5.73</td>
+          <td>−18.32</td>
+        </tr>
+        <tr>
+          <th scope="row">CO</th>
+          <td>7.06</td>
+          <td>10.23</td>
+          <td>7.99</td>
+          <td>−12.14</td>
+        </tr>
+        <tr>
+          <th scope="row">AF</th>
+          <td>4.53</td>
+          <td>1.90</td>
+          <td>−0.29</td>
+          <td>−3.31</td>
+        </tr>
+        <tr>
+          <th scope="row">PDFO</th>
+          <td>2.02</td>
+          <td>1.91</td>
+          <td>0.89</td>
+          <td>−0.26</td>
+        </tr>
+        <tr>
+          <th scope="row">L1AFO (proposed)</th>
+          <td><strong>0.48</strong></td>
+          <td><strong>0.95</strong></td>
+          <td><strong>−0.25</strong></td>
+          <td><strong>0.024</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Holding the Link in a Clamp</h3>
+  <ul>
+    <li><strong>Scenario:</strong> an operator tightens a clamp on the regulated link and then releases it.</li>
+    <li><strong>Without compensation:</strong> stable, but friction prevents the return to the initial position.</li>
+    <li><strong>PDFO:</strong> unstable while clamped, triggering an emergency stop.</li>
+    <li><strong>L1AFO:</strong> stable while clamped and returns to the initial position after release.</li>
+  </ul>
+  {% include research-project-video.liquid path="l1afo/exp3_clamp" class="research-figure--large" width="960" height="336" caption="Link clamping: PDFO (left) triggers an emergency stop, whereas L1AFO (right) remains stable." %}
+  <figure>
+    <a href="{{ '/assets/img/research/l1afo/exp3_clamp_result.webp' | relative_url }}">
+      <img
+        src="{{ '/assets/img/research/l1afo/exp3_clamp_result.webp' | relative_url }}"
+        alt="Motor positions during the clamping test without friction compensation, with PDFO, and with the proposed method"
+        loading="lazy"
+      >
+    </a>
+    <figcaption>Motor positions in the clamping test. The gray shaded area indicates when the link was clamped.</figcaption>
+  </figure>
+
+  <h3>Drawing Along a Wall</h3>
+  <ul>
+    <li><strong>Scenario:</strong> the Gen3 draws a rectangle with a pencil while a rigid wall is placed along the path.</li>
+    <li><strong>SF, CO, and AF:</strong> insufficient accuracy for drawing; CO and AF also exhibit chattering.</li>
+    <li><strong>PDFO:</strong> accurate, but peaking breaks contact, and the repeated impacts break the pencil tip.</li>
+    <li><strong>L1AFO:</strong> accurate tracking with continuous, natural contact on the paper and the wall.</li>
+  </ul>
+  {% include research-project-video.liquid path="l1afo/exp4_drawing" class="research-figure--large" width="960" height="448" caption="Rectangle drawing along a wall with PDFO and then with L1AFO (3× speed)." %}
+</section>
+
+<section>
+  <h2>Conclusion</h2>
+  <ul>
+    <li><strong>Extreme high gain:</strong> accurate friction compensation together with natural contact, overcoming the PDFO trade-off.</li>
+    <li><strong>Structure:</strong> a high-gain estimate inside the observer, and a low-pass-filtered estimate to the motor.</li>
+    <li>
+      <strong>Practical benefits:</strong> measured-signal feedback, near-zero steady-state error, single-parameter tuning, and stable digital
+      implementation through implicit Euler integration.
+    </li>
+  </ul>
+  {% include research-project-video.liquid path="l1afo/natural_interaction" caption="L1AFO enables natural interaction with both humans and stiff environments." %}
+</section>
+
+<p class="research-content__source" id="l1afo-ref-pdfo">
+  [1] M. J. Kim, F. Beck, C. Ott, and A. Albu-Schäffer, “Model-free friction observers for flexible joint robots with torque measurements,”
+  <em>IEEE Transactions on Robotics</em>, vol. 35, no. 6, pp. 1508–1515, 2019.
+</p>

@@ -34,9 +34,17 @@
             {% endif %}
             <ul class="research-project-hero__authors" aria-label="Authors">
               {% for author in publication_authors %}
-                <li>{{ author | strip | escape }}</li>
+                {% assign author_name = author | strip %}
+                {% if author_name contains '*' %}
+                  <li>{{ author_name | remove: '*' | escape }}<sup>*</sup></li>
+                {% else %}
+                  <li>{{ author_name | escape }}</li>
+                {% endif %}
               {% endfor %}
             </ul>
+            {% if publication.author_note %}
+              <p class="research-project-hero__author-note">{{ publication.author_note | escape }}</p>
+            {% endif %}
             <p class="research-project-hero__venue">
               <span>{{ publication.venue | escape }} · {{ publication.year }}</span>
               {% if publication.status %}
