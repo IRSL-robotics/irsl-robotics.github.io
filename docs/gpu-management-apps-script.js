@@ -2,8 +2,9 @@ const SHEET_NAME = "GPU Management";
 
 const SERVERS = [
   { name: "NRMK Server", count: 8, prefix: "NRMK" },
-  { name: "New Server", count: 8, prefix: "NEW" },
-  { name: "New Server 2", count: 4, prefix: "NEW2" },
+  { name: "New Server (63 서버)", count: 8, prefix: "NEW" },
+  { name: "New Server 2 (98 서버)", count: 4, prefix: "NEW2" },
+  { name: "New Server (100 서버)", count: 4, prefix: "NEW3" },
   { name: "Old Server", count: 2, prefix: "OLD" },
 ];
 
